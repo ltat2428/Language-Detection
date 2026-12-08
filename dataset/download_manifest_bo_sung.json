@@ -1,0 +1,142 @@
+{
+  "files": [
+    {
+      "path": "raw/leipzig/eng_news_2024_30K.tar.gz",
+      "bytes": 8563410,
+      "sha256": "0a9a575e52264c8f14e3ec3b56f7ecbc3bf0882aa170437ba30f643f94c25196",
+      "dataset": "Leipzig News 2024",
+      "label": "en",
+      "rows": 30000,
+      "sentence_file": "eng_news_2024_30K/eng_news_2024_30K-sentences.txt",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/eng_news_2024_30K.tar.gz"
+    },
+    {
+      "path": "raw/leipzig/deu_news_2024_30K.tar.gz",
+      "bytes": 7057643,
+      "sha256": "8bf73b09c5f06c82120ec7b2e5f088015caa64e61b5d5d610bc0035991575931",
+      "dataset": "Leipzig News 2024",
+      "label": "de",
+      "rows": 30000,
+      "sentence_file": "deu_news_2024_30K/deu_news_2024_30K-sentences.txt",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/deu_news_2024_30K.tar.gz"
+    },
+    {
+      "path": "raw/leipzig/fra_news_2024_30K.tar.gz",
+      "bytes": 8268973,
+      "sha256": "b13576f744aa393b771a454f44daedc41a4c17cd9b0ed47424bd41d088d400dd",
+      "dataset": "Leipzig News 2024",
+      "label": "fr",
+      "rows": 30000,
+      "sentence_file": "fra_news_2024_30K/fra_news_2024_30K-sentences.txt",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/fra_news_2024_30K.tar.gz"
+    },
+    {
+      "path": "raw/leipzig/spa_news_2024_30K.tar.gz",
+      "bytes": 8732599,
+      "sha256": "22f2d0aa39d5b509b1996b12e48ed237bafc00adfa38113a86eac3e91b19229b",
+      "dataset": "Leipzig News 2024",
+      "label": "es",
+      "rows": 30000,
+      "sentence_file": "spa_news_2024_30K/spa_news_2024_30K-sentences.txt",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/spa_news_2024_30K.tar.gz"
+    },
+    {
+      "path": "raw/universal_dependencies/UD_English-GUM-r2.19.zip",
+      "bytes": 11993465,
+      "sha256": "40408d4cb369a9027a02ec1f50fcbb8cec5bd64f3f30b4529f525d483b9b3875",
+      "dataset": "UD_English-GUM",
+      "label": "en",
+      "release": "r2.19",
+      "rows": 14353,
+      "splits": {
+        "train": 11314,
+        "dev": 1575,
+        "test": 1464
+      },
+      "license": "CC BY-NC-SA 4.0",
+      "url": "https://github.com/UniversalDependencies/UD_English-GUM/tree/r2.19"
+    },
+    {
+      "path": "raw/universal_dependencies/UD_German-GSD-r2.19.zip",
+      "bytes": 3975880,
+      "sha256": "71d903c26516352ce077703d048cc18db35663b575323ff3792f493fd55899f1",
+      "dataset": "UD_German-GSD",
+      "label": "de",
+      "release": "r2.19",
+      "rows": 15589,
+      "splits": {
+        "train": 13813,
+        "dev": 799,
+        "test": 977
+      },
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/UniversalDependencies/UD_German-GSD/tree/r2.19"
+    },
+    {
+      "path": "raw/universal_dependencies/UD_French-GSD-r2.19.zip",
+      "bytes": 4953189,
+      "sha256": "f0eea182dc96b587f5c61f6e729a23f8fbcf71f3e9d23d0fd590e43982034866",
+      "dataset": "UD_French-GSD",
+      "label": "fr",
+      "release": "r2.19",
+      "rows": 16342,
+      "splits": {
+        "train": 14450,
+        "dev": 1476,
+        "test": 416
+      },
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/UniversalDependencies/UD_French-GSD/tree/r2.19"
+    },
+    {
+      "path": "raw/universal_dependencies/UD_Spanish-AnCora-r2.19.zip",
+      "bytes": 9131608,
+      "sha256": "95a6da4ef5141fde02080b7d3e802054f3b23724076dbd06fc92fd7dfea2320e",
+      "dataset": "UD_Spanish-AnCora",
+      "label": "es",
+      "release": "r2.19",
+      "rows": 17662,
+      "splits": {
+        "train": 14287,
+        "dev": 1654,
+        "test": 1721
+      },
+      "license": "CC BY 4.0",
+      "url": "https://github.com/UniversalDependencies/UD_Spanish-AnCora/tree/r2.19"
+    },
+    {
+      "path": "prepared/wili/es.csv",
+      "bytes": 491867,
+      "sha256": "4a2c84b57df172168e7641ebf6485942f0f64599d27fee61a9e66d0bd1a9b77c",
+      "dataset": "WiLI-2018",
+      "label": "es",
+      "rows": 1000,
+      "splits": {
+        "train": 500,
+        "test": 500
+      },
+      "original_archive": "raw/wili/wili-2018.zip",
+      "url": "https://zenodo.org/records/841984"
+    },
+    {
+      "path": "raw/tatoeba/spa_sentences_detailed.tsv.bz2",
+      "bytes": 9549232,
+      "sha256": "0e82529b0434a063b0068ef6385e8471bb18f5e8069d217ced417cce7770c82c",
+      "dataset": "Tatoeba",
+      "label": "es",
+      "rows": 444181,
+      "license": "CC BY 2.0 FR",
+      "url": "https://downloads.tatoeba.org/exports/per_language/spa/spa_sentences_detailed.tsv.bz2",
+      "source_split": "unsplit",
+      "source_language": "spa",
+      "columns": [
+        "id",
+        "lang",
+        "text",
+        "username",
+        "date_added",
+        "date_last_modified"
+      ]
+    }
+  ]
+}
