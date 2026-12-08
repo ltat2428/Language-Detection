@@ -1,0 +1,33 @@
+KHẢO SÁT DỮ LIỆU ĐƠN NGỮ — BÀN GIAO GIAI ĐOẠN 1
+Ngày 08/12/2026. Phạm vi: Việt, Anh, Pháp, Đức.
+
+KẾT QUẢ
+• WiLI-2018: 4.000 đoạn Wikipedia, 1.000 đoạn mỗi ngôn ngữ, 500 train và 500 test. Đã đối chiếu MD5 file ZIP với Zenodo. Nhãn ngôn ngữ trội do nguồn cung cấp.
+• Tatoeba: 40.000 câu khảo sát, 10.000 mỗi ngôn ngữ, hiện để unsplit. File Việt tải đủ và đọc được 33.328 bản ghi. Với Anh, Pháp, Đức, kho nguồn phản hồi chậm. Phần đầu file tải được lần lượt có 192.079, 178.051, 92.341 bản ghi TSV đầy đủ. Loại dòng cuối chưa hoàn chỉnh trong các phần tải dở. Không xem số này là tổng của cả kho.
+• Lấy mẫu ngẫu nhiên không hoàn lại, seed 42 và 43, trên phần nguồn đọc được. Câu ứng viên có mã ngôn ngữ đúng, ít nhất 2 đơn vị, text không rỗng, không có ký tự thay thế hoặc ký tự điều khiển C0. Mẫu ngoài tiếng Việt có thể thiên về các bản ghi nằm đầu file.
+• 44.000 bản ghi đã khảo sát đều có text và nhãn nguồn. Có 819 bản ghi bị gắn ít nhất một cờ, trong đó 771 bản ghi dài hơn 100 đơn vị. Có 5 nhóm văn bản trùng, 2 nhóm có mặt ở các split khác nhau. Xem issues.csv và duplicate_groups.csv để truy vết.
+• Độ dài TB từ 59,50 tới 78,03 đơn vị đối với các đoạn WiLI. Với mẫu Tatoeba, độ dài TB từ 7,45 tới 8,63 đơn vị. Đọc riêng hai nguồn vì đơn vị văn bản của nguồn khác nhau.
+
+CẤU TRÚC VÀ NGUỒN
+Các CSV chuẩn bị cho khảo sát có text, label, source_id, source_language, source_split, source_record, owner, date_added, date_modified và source_url. Dùng text làm đầu vào và label làm nhãn vi/en/fr/de. Văn bản giữ nguyên nội dung nguồn. Với Tatoeba, owner và link câu gốc phục vụ ghi công. Với WiLI, source_record là số dòng của split gốc và source_url trỏ về bản phát hành. Danh sách URL Wikipedia nằm trong ZIP gốc.
+WiLI-2018 (Martin Thoma): https://zenodo.org/records/841984 — ODbL 1.0 cho cơ sở dữ liệu. Giữ thông tin nguồn Wikipedia khi sử dụng văn bản.
+Tatoeba: https://tatoeba.org/en/downloads — CC BY 2.0 FR cho bản xuất dùng ở đây. Giữ ID, đường dẫn nguồn và tên tác giả khi phân phối.
+Tiêu chí nhóm: https://docs.google.com/document/d/1ZsVjl3oEs9wBFSuJDaGFu0MHgYP3kdmS7EwPkh-2WhM/edit
+
+GHI NHẬN TỪ MẪU
+• WiLI có đoạn nhiều câu, tên riêng và thuật ngữ ngoại ngữ. Ví dụ wili:test:5975 trong nguồn Việt dài 332 đơn vị và chứa cả thuật ngữ Latinh, Hy Lạp. Bản ghi wili:test:60420 có cách viết “xă luận” cần rà soát. Cờ tự động chưa bao quát được chất lượng ngữ pháp hay chính tả.
+• Mẫu Tatoeba có câu ngắn dùng được để xem mức độ dài, ví dụ ID 10716245 có 6 đơn vị và ID 9004439 có 7 đơn vị. Người khảo sát có thể ghi thêm kết luận trong tab Kiem tra tay. Các nhận xét ban đầu không xác nhận độ sạch của toàn bộ nguồn.
+
+ĐỀ XUẤT XỬ LÝ
+1. Đếm đơn vị bằng cách tách theo khoảng trắng, chỉ đếm mảnh chứa chữ hoặc số. Ví dụ “sinh viên” tính 2 đơn vị. Dùng cùng quy ước trong khảo sát và xử lý.
+2. Giữ các nhóm 2–3, 4–6 và từ 7 đơn vị theo bảng phân công. Với WiLI, đề xuất tách đoạn thành câu trước, rồi mới chọn đoạn từ liên tiếp trong cùng câu. Nhóm xác nhận cách tách câu và cách xử lý mẫu rất ngắn hoặc nghi lỗi.
+3. Giữ split gốc WiLI và xử lý các nhóm trùng giữa train/test trước khi huấn luyện. Với Tatoeba, nhóm bản trùng và liên kết dịch theo ID trước khi chia tập. Giữ các đoạn cắt hoặc biến thể từ cùng nguồn trong cùng tập.
+4. Kiểm tra số mẫu theo độ dài, ngôn ngữ và split sau lọc rồi mới chọn hạn mức. 11.000 bản ghi/ngôn ngữ là số trước bước lọc chất lượng cuối.
+
+TỆP BÀN GIAO
+Bang_thong_ke_ban_giao.xlsx: bảng tổng hợp có thể nhập vào Google Sheets.
+config.json và khao_sat_dataset.ipynb: mở từ thư mục dataset để chạy lại. Hai config theo từng nguồn cũng được lưu riêng.
+prepared/: 8 CSV dùng cho khảo sát. raw/: file gốc WiLI, Tatoeba tiếng Việt đầy đủ và phần gốc tải được của ba ngôn ngữ còn lại. preparation_manifest.json ghi mã băm, phạm vi và cách chọn mẫu.
+reports/2026-12-08/: bảng đầy đủ, danh sách bất thường, nhóm trùng và mẫu kiểm tra.
+
+Phạm vi bàn giao này bao gồm WiLI và Tatoeba cho phần đơn ngữ. VietMix và nhiễu tiếng Việt thuộc các tập dữ liệu khác của dự án.
