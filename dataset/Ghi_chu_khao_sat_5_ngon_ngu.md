@@ -33,4 +33,15 @@
 2. Tách đoạn WiLI thành câu rồi cắt cụm 2–3 hoặc 4–6 đơn vị liền nhau trong một câu. Mức `full` giữ cả câu từ 7 đơn vị. Dùng ngưỡng trên 100 để gắn cờ rà soát.
 3. Giữ split gốc của WiLI. Gom bản trùng và liên kết bản dịch của Tatoeba trước khi chia. Mọi mẫu cắt từ cùng một bản ghi kế thừa cùng split. So trùng lại sau cắt rồi cân bằng theo ngôn ngữ, split và mức độ dài.
 
-Nguồn tham khảo Leipzig và Universal Dependencies có link tải và mã SHA-256 trong [manifest nguồn bổ sung](download_manifest_bo_sung.json).
+## Quyết định về Leipzig News 2024 và Universal Dependencies
+
+**Dùng WiLI và Tatoeba làm hai nguồn đơn ngữ chính.** Đã đếm lại 10 CSV khảo sát. Mỗi tiếng có 500 đoạn WiLI train, 500 đoạn WiLI test và 10.000 câu Tatoeba chưa chia tập. Cân bằng lại theo ngôn ngữ, split và mức độ dài sau lọc và cắt.
+
+| Nguồn bổ sung đang có | Kết quả rà | Cách dùng |
+|---|---|---|
+| Leipzig News 2024 30K | Bốn gói Anh, Đức, Pháp, Tây Ban Nha có 30.000 câu mỗi tiếng. Danh mục Leipzig có News tiếng Việt năm 2020, 2021 và 2022. Chưa thấy gói News 2024 tiếng Việt trong danh mục này. | Giữ để tham khảo. Nếu thiết kế phép thử riêng, ghi rõ năm của từng gói để khi diễn giải kết quả có thể tính đến khác biệt về thời điểm thu thập. |
+| Universal Dependencies r2.19 | Bốn kho đã tải có từ 14.353 đến 17.662 câu mỗi tiếng. Bộ tiếng Việt chính thức Vietnamese-VTB có 3.323 câu tin tức và giấy phép CC BY-SA 4.0. | Giữ để tham khảo. Nếu dùng để kiểm thử đủ 5 tiếng, thêm Vietnamese-VTB, lọc trùng với tập huấn luyện rồi lấy cùng số câu mỗi tiếng theo số câu hợp lệ thấp nhất. |
+
+Nếu gộp nguyên bốn gói Leipzig vào 10 CSV hiện có, mỗi tiếng Anh, Đức, Pháp và Tây Ban Nha sẽ có 41.000 bản ghi đầu vào, còn tiếng Việt có 11.000. Các số này tính trước lọc và cắt, gồm cả đoạn WiLI và câu từ các nguồn khác.
+
+[Danh mục Leipzig tiếng Việt](https://cls.wortschatz-leipzig.de/en?corpusLanguage=vie) · [Universal Dependencies Vietnamese-VTB](https://universaldependencies.org/treebanks/vi_vtb/) · [Manifest tải nguồn bổ sung](download_manifest_bo_sung.json)
