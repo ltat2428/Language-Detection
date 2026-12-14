@@ -1,0 +1,17 @@
+# Keep source files and generated records local.
+/private_data/
+/local_results*/
+/raw/
+/prepared/
+/.venv/
+__pycache__/
+*.pyc
+*.csv
+!/dataset_balance.csv
+*.tsv
+*.jsonl
+*.part
+*.bz2
+*.zip
+.env
+~$*
