@@ -177,8 +177,8 @@ def extract_teencode_samples(
         analyze_teencode_pair(orig, norm, min_words=min_words)
         for orig, norm in zip(raw_df["original"], raw_df["normalized"])
     ]
-    is_valid = [item for item in analysis]
-    has_unaccented = [item[5] for item in analysis]
+    is_valid = [item[0] for item in analysis]
+    has_unaccented = [item[1] for item in analysis]
 
     filtered_df = raw_df[is_valid].copy()
     filtered_df["has_unaccented_teencode"] = [
