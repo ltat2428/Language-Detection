@@ -1,6 +1,0 @@
-﻿label,sample_count,share_pct,monolingual_count,vi_noisy_count,vi_noisy_share_within_label_pct
-vi,6971,36.75,3000,3971,56.96
-en,3000,15.81,3000,0,0.00
-de,3000,15.81,3000,0,0.00
-fr,3000,15.81,3000,0,0.00
-es,3000,15.81,3000,0,0.00

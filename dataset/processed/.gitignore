@@ -1,0 +1,6 @@
+*.csv
+!train.csv
+!test.csv
+!test_codeswitching_index.csv
+!balance.csv
+!duplicates.csv

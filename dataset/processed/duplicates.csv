@@ -1,0 +1,10 @@
+﻿sample_id,related_id,action
+mono-011062,mono-008090,kept_in_same_split
+mono-011602,mono-008348,kept_in_same_split
+vi-noisy-002423,vi-noisy-000254,kept_in_same_split
+vi-noisy-002505,vi-noisy-000336,kept_in_same_split
+vi-noisy-002605,vi-noisy-000436,kept_in_same_split
+vi-noisy-002662,vi-noisy-000491,kept_in_same_split
+vi-noisy-002865,vi-noisy-000694,kept_in_same_split
+vi-noisy-002907,vi-noisy-000736,kept_in_same_split
+cs-000321,cs-000320,excluded_duplicate
