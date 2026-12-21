@@ -2,6 +2,7 @@
 (no_accent, Telex typos, and social-media teencode/abbreviations).
 """
 
+from difflib import SequenceMatcher
 import random
 import re
 from pathlib import Path
@@ -14,11 +15,14 @@ random.seed(RANDOM_SEED)
 # ==============================================================================
 # Configuration
 # ==============================================================================
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
 CANDIDATE_MONO_PATHS = [
-    Path("dataset/monolingual_multilength_with_origin.csv"),
+    ROOT_DIR / "dataset/processed/monolingual_multilength_with_origin.csv",
+    ROOT_DIR / "dataset/monolingual_multilength_with_origin.csv",
 ]
 CANDIDATE_VILEXNORM_PATHS = [
-    Path("dataset/prepared/vilexnorm.csv"),
+    ROOT_DIR / "dataset/prepared/vilexnorm.csv",
 ]
 
 N_NO_ACCENT_SAMPLES = 2200
@@ -59,11 +63,14 @@ def resolve_input_path(candidate_paths: list[Path], file_desc: str) -> Path:
 
 
 def load_vietnamese_corpus(candidate_paths: list[Path]) -> pd.DataFrame:
-    """Load clean Vietnamese records with origin tracking from the segmented corpus."""
+    """Load accented Vietnamese records with origin tracking from the segmented corpus."""
     input_path = resolve_input_path(candidate_paths, "monolingual corpus")
-    df = pd.read_csv(input_path)
+    df = pd.read_csv(input_path, dtype={"origin_id": str})
     vi_df = df[df["label"] == "vi"].dropna(subset=["text"]).copy()
-    print(f"Loaded {len(vi_df)} clean Vietnamese samples from '{input_path}'.")
+    vi_df = vi_df[
+        vi_df["text"].astype(str).apply(lambda s: s != unidecode(s))
+    ].copy()
+    print(f"Loaded {len(vi_df)} accented Vietnamese samples from '{input_path}'.")
     return vi_df
 
 
@@ -117,11 +124,44 @@ def generate_typo_samples(
     remaining_df = vi_df.drop(exclude_indices)
     source_df = remaining_df if len(remaining_df) >= n_samples else vi_df
     actual_n = min(n_samples, len(source_df))
-
     typo_df = source_df.sample(n=actual_n, random_state=RANDOM_SEED).copy()
-    typo_df["text"] = typo_df["text"].apply(simulate_telex_typo)
+    original_texts = typo_df["text"].astype(str).copy()
+    typo_df["text"] = original_texts.apply(simulate_telex_typo)
+    typo_df = typo_df[typo_df["text"] != original_texts].copy()
     typo_df["noise_type"] = "typo"
     return typo_df
+
+
+def analyze_teencode_pair(
+    original: str,
+    normalized: str,
+    min_words: int = MIN_TEENCODE_WORDS,
+) -> tuple[bool, bool]:
+    """Check for genuine lexical changes via word alignment and flag unaccented teencode."""
+    orig_tokens = re.sub(r"[^\w\s]", "", str(original).lower()).split()
+    norm_tokens = re.sub(r"[^\w\s]", "", str(normalized).lower()).split()
+
+    if len(orig_tokens) < min_words:
+        return False, False
+
+    matcher = SequenceMatcher(None, orig_tokens, norm_tokens)
+    changed_orig_tokens = []
+    has_diff = False
+
+    for tag, i1, i2, _, _ in matcher.get_opcodes():
+        if tag != "equal":
+            has_diff = True
+            if tag in ("replace", "delete"):
+                changed_orig_tokens.extend(orig_tokens[i1:i2])
+
+    if not has_diff:
+        return False, False
+
+    has_unaccented = any(
+        tok == unidecode(tok) and bool(re.search(r"[a-z0-9]", tok))
+        for tok in changed_orig_tokens
+    )
+    return True, has_unaccented
 
 
 def extract_teencode_samples(
@@ -129,25 +169,25 @@ def extract_teencode_samples(
     n_samples: int,
     min_words: int = MIN_TEENCODE_WORDS,
 ) -> pd.DataFrame:
-    """Extract real-world social media teencode/abbreviations by comparing raw vs. normalized pairs."""
+    """Extract real-world teencode pairs using punctuation-free word alignment."""
     input_path = resolve_input_path(candidate_paths, "ViLexNorm dataset")
     raw_df = pd.read_csv(input_path).dropna(subset=["original", "normalized"]).copy()
 
-    orig_norm = (
-        raw_df["original"].astype(str).str.replace(r"\s+", " ", regex=True).str.strip().str.lower()
-    )
-    target_norm = (
-        raw_df["normalized"].astype(str).str.replace(r"\s+", " ", regex=True).str.strip().str.lower()
-    )
+    analysis = [
+        analyze_teencode_pair(orig, norm, min_words=min_words)
+        for orig, norm in zip(raw_df["original"], raw_df["normalized"])
+    ]
+    is_valid = [item for item in analysis]
+    has_unaccented = [item[5] for item in analysis]
 
-    # Keep rows with actual lexical differences and sufficient word token count
-    word_counts = raw_df["original"].astype(str).apply(lambda s: len(re.findall(r"\w+", s)))
-    valid_mask = (orig_norm != target_norm) & (word_counts >= min_words)
-    filtered_df = raw_df[valid_mask].copy()
+    filtered_df = raw_df[is_valid].copy()
+    filtered_df["has_unaccented_teencode"] = [
+        flag for valid, flag in zip(is_valid, has_unaccented) if valid
+    ]
 
     print(
         f"Loaded {len(raw_df)} ViLexNorm rows from '{input_path}'; "
-        f"{len(filtered_df)} valid teencode candidates after filtering."
+        f"{len(filtered_df)} valid teencode candidates after word-level filtering."
     )
 
     actual_n = min(n_samples, len(filtered_df))
@@ -164,6 +204,7 @@ def extract_teencode_samples(
         "label": "vi",
         "noise_type": "teencode",
         "origin_id": origin_ids,
+        "has_unaccented_teencode": sampled_df["has_unaccented_teencode"].values,
     })
 
 
@@ -174,12 +215,16 @@ def main() -> None:
     typo_df = generate_typo_samples(vi_df, no_accent_df.index, N_TYPO_SAMPLES)
     teencode_df = extract_teencode_samples(CANDIDATE_VILEXNORM_PATHS, N_TEENCODE_SAMPLES)
 
-    required_cols = ["text", "label", "noise_type", "origin_id"]
+     base_cols = ["text", "label", "noise_type", "origin_id"]
+    no_accent_df["has_unaccented_teencode"] = pd.NA
+    typo_df["has_unaccented_teencode"] = pd.NA
+    export_cols = base_cols + ["has_unaccented_teencode"]
+
     noisy_df = pd.concat(
         [
-            no_accent_df[required_cols],
-            typo_df[required_cols],
-            teencode_df[required_cols],
+            no_accent_df[export_cols],
+            typo_df[export_cols],
+            teencode_df[export_cols],
         ],
         ignore_index=True,
     )
@@ -201,8 +246,8 @@ def main() -> None:
         samples = noisy_df[noisy_df["noise_type"] == noise_type]["text"].head(3).tolist()
         print(f"  [{noise_type}] {samples}")
 
-    # Export standardized 3-column dataset and 4-column origin-tracked dataset
-    output_dir = Path("dataset")
+    # Export standardized 3-column dataset and origin-tracked dataset
+    output_dir = ROOT_DIR / "dataset/processed"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     noisy_path = output_dir / "noisy_vi.csv"
