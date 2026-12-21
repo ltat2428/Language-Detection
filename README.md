@@ -17,6 +17,10 @@ NLP-Language-Detection/
 │       ├── noisy_vi_with_origin.csv
 │       ├── codeswitching.csv
 │       └── ...
+├── models/                                      # Mô hình Embedding & phân loại đã huấn luyện
+│   ├── custom_fasttext.model
+│   ├── embedding_similarity_log.txt
+│   └── ...
 ├── src/                            # Mã nguồn xử lý dữ liệu & tiền xử lý
 │   ├── data_loading.py
 │   ├── text_segmentation.py
