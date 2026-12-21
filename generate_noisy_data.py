@@ -215,7 +215,7 @@ def main() -> None:
     typo_df = generate_typo_samples(vi_df, no_accent_df.index, N_TYPO_SAMPLES)
     teencode_df = extract_teencode_samples(CANDIDATE_VILEXNORM_PATHS, N_TEENCODE_SAMPLES)
 
-     base_cols = ["text", "label", "noise_type", "origin_id"]
+    base_cols = ["text", "label", "noise_type", "origin_id"]
     no_accent_df["has_unaccented_teencode"] = pd.NA
     typo_df["has_unaccented_teencode"] = pd.NA
     export_cols = base_cols + ["has_unaccented_teencode"]
