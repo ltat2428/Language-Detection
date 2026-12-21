@@ -1,227 +1,274 @@
 
+"""
+Preprocess multilingual text and generate a balanced dataset.
+"""
+
 import pandas as pd
 import random
+import re
 from pathlib import Path
 
-# 1. Khai báo cấu hình
-languages = ["en", "de", "es", "fr", "vi"]
-length_types = ["very_short", "short", "full"]
 
+LANGUAGES = ["en", "de", "es", "fr", "vi"]
+LENGTH_TYPES = ["very_short", "short", "full"]
 SAMPLES_PER_GROUP = 1000
+RANDOM_STATE = 42
 
-random.seed(42)
+random.seed(RANDOM_STATE)
 
-# 2. Tìm file dữ liệu đã gộp
-project_dir = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parent
 
-data_files = list(project_dir.rglob("combined_dataset.csv"))
+data_files = list(
+    PROJECT_ROOT.rglob("combined_dataset.csv")
+)
 
-if not data_files:
+if len(data_files) != 1:
     raise FileNotFoundError(
-        "Không tìm thấy combined_dataset.csv!"
+        "Expected exactly one combined_dataset.csv file."
     )
 
-if len(data_files) > 1:
-    raise RuntimeError(
-        "Tìm thấy nhiều file combined_dataset.csv. "
-        "Hãy kiểm tra lại thư mục dữ liệu."
+INPUT_PATH = data_files[0]
+OUTPUT_DIR = INPUT_PATH.parent / "processed"
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+VIETNAMESE_PATTERN = re.compile(
+    r"[ăâđêôơưáàảãạấầẩẫậắằẳẵặ"
+    r"éèẻẽẹếềểễệíìỉĩị"
+    r"óòỏõọốồổỗộớờởỡợ"
+    r"úùủũụứừửữựýỳỷỹỵ"
+    r"ĂÂĐÊÔƠƯÁÀẢÃẠẤẦẨẪẬẮẰẲẴẶ"
+    r"ÉÈẺẼẸẾỀỂỄỆÍÌỈĨỊ"
+    r"ÓÒỎÕỌỐỒỔỖỘỚỜỞỠỢ"
+    r"ÚÙỦŨỤỨỪỬỮỰÝỲỶỸỴ]"
+)
+
+PUNCTUATION = ".,!?;:\"'()[]„“”«»¿¡ "
+
+
+def split_sentences(text):
+    text = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", str(text))
+    text = re.sub(r"\s+", " ", text).strip()
+
+    return [
+        sentence.strip()
+        for sentence in re.split(r"(?<=[.!?])\s+", text)
+        if sentence.strip()
+    ]
+
+
+def is_title_case(text):
+    words = re.findall(r"[^\W\d_]+", text, flags=re.UNICODE)
+
+    return (
+        len(words) >= 2
+        and all(word[0].isupper() for word in words)
     )
 
-data_path = data_files[0]
 
-data = pd.read_csv(data_path, encoding="utf-8-sig")
-
-print("Đã đọc dữ liệu:", data_path)
-print("Tổng số mẫu ban đầu:", len(data))
-
-# 3. Kiểm tra dữ liệu đầu vào
-required_columns = ["text", "label", "source"]
-
-for column in required_columns:
-    if column not in data.columns:
-        raise ValueError(f"Thiếu cột dữ liệu: {column}")
-
-data = data.dropna(subset=["text", "label", "source"]).copy()
-
-data["text"] = data["text"].astype(str).str.strip()
-data["label"] = data["label"].astype(str).str.strip().str.lower()
-
-data = data[data["text"] != ""].copy()
-
-if set(data["label"].unique()) != set(languages):
-    raise ValueError("Dữ liệu không đủ hoặc sai nhãn 5 ngôn ngữ!")
-
-# Giữ mã định danh cho từng câu gốc
-data = data.reset_index(drop=True)
-data["origin_id"] = data.index
-
-print("\nSố lượng mẫu theo ngôn ngữ:")
-print(data["label"].value_counts().sort_index())
-
-# 4. Hàm cắt câu thành các đoạn nhỏ
 def cut_sentence(sentence):
+    words = sentence.split()
+    count = len(words)
+    segments = []
 
-    words = str(sentence).split()
-    n = len(words)
+    for category, minimum, maximum in [
+        ("very_short", 2, 3),
+        ("short", 4, 6)
+    ]:
+        if count < minimum:
+            continue
 
-    results = []
+        size = random.randint(minimum, min(maximum, count))
+        start = random.randint(0, count - size)
 
-    # Cấp độ rất ngắn: 2-3 đơn vị cách nhau bằng dấu cách
-    if n >= 2:
-        length = random.randint(2, min(3, n))
-        start = random.randint(0, n - length)
+        segment = " ".join(words[start:start + size])
+        segment = segment.strip(PUNCTUATION)
 
-        segment = " ".join(words[start:start + length])
+        if len(segment.split()) >= minimum:
+            segments.append((segment, category))
 
-        results.append({
-            "text": segment,
-            "length_type": "very_short"
-        })
+    if count >= 7:
+        segments.append((sentence.strip(), "full"))
 
-    # Cấp độ ngắn: 4-6 đơn vị cách nhau bằng dấu cách
-    if n >= 4:
-        length = random.randint(4, min(6, n))
-        start = random.randint(0, n - length)
-
-        segment = " ".join(words[start:start + length])
-
-        results.append({
-            "text": segment,
-            "length_type": "short"
-        })
-
-    # Cấp độ đầy đủ: giữ nguyên câu từ 7 đơn vị trở lên
-    if n >= 7:
-        results.append({
-            "text": str(sentence),
-            "length_type": "full"
-        })
-
-    return results
+    return segments
 
 
-# 5. Áp dụng phân đoạn cho toàn bộ dữ liệu
-segmented_data = []
+def load_dataset():
+    if not INPUT_PATH.is_file():
+        raise FileNotFoundError(
+            f"Input dataset not found: {INPUT_PATH}"
+        )
 
-for row in data.itertuples(index=False):
+    data = pd.read_csv(INPUT_PATH, encoding="utf-8-sig")
 
-    segments = cut_sentence(row.text)
+    required = {"text", "label", "source"}
 
-    for item in segments:
-        segmented_data.append({
-            "text": item["text"],
-            "label": row.label,
-            "source": row.source,
-            "length_type": item["length_type"],
-            "origin_id": row.origin_id
-        })
+    if not required.issubset(data.columns):
+        raise ValueError("Missing required input columns.")
 
-segmented_df = pd.DataFrame(segmented_data)
+    data = data.dropna(subset=list(required)).copy()
+    data["text"] = data["text"].astype(str).str.strip()
+    data["label"] = data["label"].astype(str).str.lower().str.strip()
+    data["source"] = data["source"].astype(str).str.lower().str.strip()
 
-if segmented_df.empty:
-    raise ValueError("Không tạo được đoạn văn bản nào!")
+    data = data[data["text"] != ""].reset_index(drop=True)
 
-# 6. Kiểm tra kết quả phân đoạn
-print("\n===== KẾT QUẢ PHÂN ĐOẠN =====")
+    if set(data["label"].unique()) != set(LANGUAGES):
+        raise ValueError("Invalid language labels.")
 
-print("Tổng số đoạn văn bản:", len(segmented_df))
+    data["origin_id"] = data.index
 
-print("\nSố lượng theo ngôn ngữ:")
-print(segmented_df["label"].value_counts().sort_index())
+    return data
 
-print("\nSố lượng theo cấp độ:")
-print(segmented_df["length_type"].value_counts())
 
-print("\nSố lượng theo ngôn ngữ và cấp độ:")
+def generate_segments(data):
+    records = []
 
-print(
-    segmented_df.groupby(["label", "length_type"])
-    .size()
-    .unstack(fill_value=0)
-)
+    for row in data.itertuples(index=False):
+        for sentence in split_sentences(row.text):
+            for segment, category in cut_sentence(sentence):
 
-print("\n5 dòng dữ liệu đầu tiên:")
-print(segmented_df.head())
+                if category != "full" and is_title_case(segment):
+                    continue
 
-# 7. Lưu dữ liệu sau phân đoạn
-output_path = data_path.parent / "segmented_dataset.csv"
+                if (
+                    row.label == "vi"
+                    and not VIETNAMESE_PATTERN.search(segment)
+                ):
+                    continue
 
-segmented_df.to_csv(
-    output_path,
-    index=False,
-    encoding="utf-8-sig"
-)
+                records.append({
+                    "text": segment,
+                    "label": row.label,
+                    "source": row.source,
+                    "length_type": category,
+                    "origin_id": row.origin_id
+                })
 
-print("\nĐã lưu dữ liệu tại:", output_path)
+    result = pd.DataFrame(records)
 
-# 8. Kiểm tra số lượng trước khi cân bằng
-print("\n===== TRƯỚC KHI CÂN BẰNG =====")
+    if result.empty:
+        raise ValueError("No valid text segments were generated.")
 
-counts = segmented_df.groupby(
-    ["label", "length_type"]
-).size()
+    return result
 
-expected_groups = pd.MultiIndex.from_product(
-    [languages, length_types],
-    names=["label", "length_type"]
-)
 
-counts = counts.reindex(expected_groups, fill_value=0)
+def balance_dataset(data):
+    groups = []
 
-print(counts.unstack(fill_value=0))
+    for language in LANGUAGES:
+        for category in LENGTH_TYPES:
+            group = data[
+                (data["label"] == language)
+                & (data["length_type"] == category)
+            ].copy()
 
-# 9. Kiểm tra điều kiện cân bằng
-if (counts < SAMPLES_PER_GROUP).any():
+            if category == "very_short":
+                preferred = group[group["source"] == "tatoeba"]
+                other = group[group["source"] != "tatoeba"]
 
-    print("\nKhông đủ dữ liệu để lấy 1000 mẫu cho mỗi nhóm!")
+                if len(preferred) >= SAMPLES_PER_GROUP:
+                    selected = preferred.sample(
+                        n=SAMPLES_PER_GROUP,
+                        random_state=RANDOM_STATE
+                    )
+                else:
+                    needed = SAMPLES_PER_GROUP - len(preferred)
 
-    print(counts[counts < SAMPLES_PER_GROUP])
+                    if len(other) < needed:
+                        raise ValueError(
+                            f"Insufficient samples: {language}, {category}"
+                        )
 
-    raise ValueError(
-        "Hãy kiểm tra dữ liệu trước khi cân bằng."
+                    selected = pd.concat([
+                        preferred,
+                        other.sample(
+                            n=needed,
+                            random_state=RANDOM_STATE
+                        )
+                    ])
+            else:
+                if len(group) < SAMPLES_PER_GROUP:
+                    raise ValueError(
+                        f"Insufficient samples: {language}, {category}"
+                    )
+
+                selected = group.sample(
+                    n=SAMPLES_PER_GROUP,
+                    random_state=RANDOM_STATE
+                )
+
+            groups.append(selected)
+
+    return (
+        pd.concat(groups)
+        .sample(frac=1, random_state=RANDOM_STATE)
+        .reset_index(drop=True)
     )
 
-# 10. Lấy ngẫu nhiên 1000 mẫu cho mỗi nhóm
-balanced_df = (
-    segmented_df
-    .groupby(["label", "length_type"], group_keys=False)
-    .sample(n=SAMPLES_PER_GROUP, random_state=42)
-    .reset_index(drop=True)
-)
 
-# 11. Kiểm tra kết quả sau cân bằng
-print("\n===== KẾT QUẢ SAU KHI CÂN BẰNG =====")
+def main():
+    data = load_dataset()
+    segmented = generate_segments(data)
 
-check = (
-    balanced_df.groupby(["label", "length_type"])
-    .size()
-    .unstack(fill_value=0)
-    .reindex(index=languages, columns=length_types, fill_value=0)
-)
+    initial_count = len(segmented)
 
-print(check)
+    # Retain Tatoeba records when duplicate short segments occur.
+    segmented["_source_priority"] = (
+        segmented["source"] != "tatoeba"
+    ).astype(int)
 
-print("\nTổng số mẫu:", len(balanced_df))
+    segmented = (
+        segmented.sort_values("_source_priority")
+        .drop_duplicates(
+            subset=["text", "label", "length_type"]
+        )
+        .drop(columns="_source_priority")
+        .reset_index(drop=True)
+    )
 
-# 12. Lưu dữ liệu đã cân bằng
-balanced_path = data_path.parent / "balanced_dataset.csv"
+    print(f"Generated segments: {initial_count}")
+    print(f"Unique segments: {len(segmented)}")
+    print(f"Removed duplicates: {initial_count - len(segmented)}")
 
-balanced_df.to_csv(
-    balanced_path,
-    index=False,
-    encoding="utf-8-sig"
-)
+    segmented_path = OUTPUT_DIR / "segmented_dataset.csv"
+    segmented.to_csv(
+        segmented_path,
+        index=False,
+        encoding="utf-8-sig"
+    )
 
-print("\nĐã lưu dữ liệu cân bằng tại:", balanced_path)
+    balanced = balance_dataset(segmented)
 
-print("\n===== KIỂM TRA CUỐI CÙNG =====")
+    check = (
+        balanced.groupby(["label", "length_type"])
+        .size()
+        .unstack(fill_value=0)
+        .reindex(
+            index=LANGUAGES,
+            columns=LENGTH_TYPES,
+            fill_value=0
+        )
+    )
 
-print(
-    "Tất cả nhóm đều đủ 1000 mẫu:",
-    (check == SAMPLES_PER_GROUP).all().all()
-)
+    print("\nBalanced dataset distribution:")
+    print(check)
+    print(f"\nTotal samples: {len(balanced)}")
+    print(f"Unique original records: {balanced['origin_id'].nunique()}")
 
-print(
-    "Số câu gốc được giữ lại:",
-    balanced_df["origin_id"].nunique()
-)
+    balanced_path = OUTPUT_DIR / "balanced_dataset.csv"
+    balanced.to_csv(
+        balanced_path,
+        index=False,
+        encoding="utf-8-sig"
+    )
+
+    print(f"\nSegmented dataset saved: {segmented_path}")
+    print(f"Balanced dataset saved: {balanced_path}")
+
+
+if __name__ == "__main__":
+    main()

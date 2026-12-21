@@ -1,161 +1,103 @@
 
+"""
+Validate and export the final monolingual multilingual-length datasets.
+
+The script checks dataset structure and group distribution, then exports
+the final dataset with and without origin identifiers.
+"""
+
 import pandas as pd
 from pathlib import Path
 
-# 1. Khai báo cấu hình
-languages = ["en", "de", "es", "fr", "vi"]
-length_types = ["very_short", "short", "full"]
 
+LANGUAGES = ["en", "de", "es", "fr", "vi"]
+LENGTH_TYPES = ["very_short", "short", "full"]
 SAMPLES_PER_GROUP = 1000
 
-# 2. Tìm file balanced_dataset.csv
-project_folder = Path(__file__).resolve().parent
+# Locate the balanced dataset in the processed data directory.
+PROJECT_DIR = Path(__file__).resolve().parent
 
-files = list(project_folder.rglob("balanced_dataset.csv"))
-
-if not files:
-    raise FileNotFoundError(
-        "Không tìm thấy balanced_dataset.csv!"
-    )
-
-if len(files) > 1:
-    raise RuntimeError(
-        "Tìm thấy nhiều file balanced_dataset.csv. "
-        "Hãy kiểm tra lại thư mục dữ liệu."
-    )
-
-input_file = files[0]
-
-print("Đã tìm thấy file:", input_file)
-
-# 3. Đọc dữ liệu
-data = pd.read_csv(
-    input_file,
-    encoding="utf-8-sig"
-)
-
-# 4. Kiểm tra các cột cần thiết
-required_columns = [
-    "text",
-    "label",
-    "length_type",
-    "origin_id"
+files = [
+    path for path in PROJECT_DIR.rglob("balanced_dataset.csv")
+    if path.parent.name == "processed"
+    and path.parent.parent.name == "dataset"
 ]
 
-for column in required_columns:
-    if column not in data.columns:
-        raise ValueError(f"Thiếu cột dữ liệu: {column}")
-
-# 5. Giữ lại dữ liệu cần thiết
-final_data = data[required_columns].copy()
-
-# 6. Làm sạch dữ liệu
-final_data = final_data.dropna(
-    subset=required_columns
-).copy()
-
-final_data["text"] = (
-    final_data["text"].astype(str).str.strip()
-)
-
-final_data["label"] = (
-    final_data["label"].astype(str).str.strip().str.lower()
-)
-
-final_data["length_type"] = (
-    final_data["length_type"].astype(str).str.strip()
-)
-
-final_data = final_data[
-    final_data["text"] != ""
-].copy()
-
-# 7. Kiểm tra 5 ngôn ngữ
-actual_languages = sorted(
-    final_data["label"].unique()
-)
-
-if actual_languages != sorted(languages):
-    raise ValueError(
-        f"Danh sách ngôn ngữ không đúng: {actual_languages}"
+if len(files) != 1:
+    raise FileNotFoundError(
+        "Expected exactly one balanced dataset in dataset/processed."
     )
 
-# 8. Kiểm tra 3 loại độ dài
-actual_lengths = sorted(
-    final_data["length_type"].unique()
+input_path = files[0]
+
+# Load the dataset and preserve origin identifiers as strings.
+data = pd.read_csv(
+    input_path,
+    encoding="utf-8-sig",
+    dtype={"origin_id": str}
 )
 
-if actual_lengths != sorted(length_types):
-    raise ValueError(
-        f"Danh sách độ dài không đúng: {actual_lengths}"
-    )
+# Validate required columns and remove invalid records.
+required_columns = [
+    "text", "label", "length_type", "origin_id"
+]
 
-# 9. Kiểm tra số lượng mẫu từng nhóm
-check = (
-    final_data.groupby(["label", "length_type"])
+if not set(required_columns).issubset(data.columns):
+    raise ValueError("Missing required columns.")
+
+data = data[required_columns].dropna().copy()
+data["text"] = data["text"].astype(str).str.strip()
+data["label"] = data["label"].str.lower().str.strip()
+data["length_type"] = data["length_type"].str.strip()
+data = data[data["text"] != ""].copy()
+
+# Check supported languages and text-length categories.
+if set(data["label"].unique()) != set(LANGUAGES):
+    raise ValueError("Invalid language labels.")
+
+if set(data["length_type"].unique()) != set(LENGTH_TYPES):
+    raise ValueError("Invalid length categories.")
+
+# Verify that each language-length group has the required sample count.
+distribution = (
+    data.groupby(["label", "length_type"])
     .size()
     .unstack(fill_value=0)
     .reindex(
-        index=languages,
-        columns=length_types,
+        index=LANGUAGES,
+        columns=LENGTH_TYPES,
         fill_value=0
     )
 )
 
-print("\n===== KIỂM TRA SỐ LƯỢNG MẪU =====")
-print(check)
+print("Dataset distribution:")
+print(distribution)
 
-if not (check == SAMPLES_PER_GROUP).all().all():
+if not (distribution == SAMPLES_PER_GROUP).all().all():
     raise ValueError(
-        "Không đủ 1000 mẫu cho mỗi nhóm!"
+        "Each language and length group must contain 1000 samples."
     )
 
-# 10. Xuất file có origin_id
-output_origin = (
-    input_file.parent / "monolingual_multilength_with_origin.csv"
-)
+# Export the dataset with origin identifiers for leakage control.
+output_dir = input_path.parent
+origin_path = output_dir / "monolingual_multilength_with_origin.csv"
+final_path = output_dir / "monolingual_multilength.csv"
 
-final_data.to_csv(
-    output_origin,
+data.to_csv(
+    origin_path,
     index=False,
     encoding="utf-8-sig"
 )
 
-# 11. Xuất file chính thức chỉ có 3 cột
-output_file = (
-    input_file.parent / "monolingual_multilength.csv"
-)
-
-final_data[["text", "label", "length_type"]].to_csv(
-    output_file,
+# Export the final dataset using the required three-column structure.
+data[["text", "label", "length_type"]].to_csv(
+    final_path,
     index=False,
     encoding="utf-8-sig"
 )
 
-# 12. Kiểm tra kết quả
-print("\n===== XUẤT FILE THÀNH CÔNG =====")
-
-print("File chính thức:", output_file)
-print("File giữ origin_id:", output_origin)
-
-print("\nTổng số mẫu:", len(final_data))
-
-print("\nCác cột file chính thức:")
-print(["text", "label", "length_type"])
-
-print("\nSố lượng mẫu theo ngôn ngữ:")
-print(final_data["label"].value_counts().sort_index())
-
-print("\nSố lượng mẫu theo ngôn ngữ và độ dài:")
-print(check)
-
-print("\nSố câu gốc được giữ lại:")
-print(final_data["origin_id"].nunique())
-
-print("\n5 dòng dữ liệu đầu tiên:")
-print(final_data.head())
-
-print(
-    "\nTất cả 15 nhóm đều đủ 1000 mẫu:",
-    (check == SAMPLES_PER_GROUP).all().all()
-)
+# Display export statistics.
+print(f"\nTotal samples: {len(data)}")
+print(f"Unique original records: {data['origin_id'].nunique()}")
+print(f"Final dataset saved: {final_path}")
+print(f"Dataset with origin IDs saved: {origin_path}")

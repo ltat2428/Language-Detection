@@ -1,122 +1,106 @@
-
 import pandas as pd
 from pathlib import Path
 
-# 1. Khai báo ngôn ngữ và nguồn dữ liệu
+
+# Define the supported language codes and dataset sources.
 languages = ["en", "de", "es", "fr", "vi"]
 sources = ["wili", "tatoeba"]
 
-# 2. Tìm thư mục prepared
+
+# Resolve the directory containing this script.
 project_dir = Path(__file__).resolve().parent
 
-matches = [
-    p for p in project_dir.rglob("prepared")
+
+# Locate the prepared directory containing all required CSV files.
+prepared_dirs = [
+    path
+    for path in project_dir.rglob("prepared")
     if all(
-        (p / source / f"{language}.csv").is_file()
+        (path / source / f"{language}.csv").is_file()
         for source in sources
         for language in languages
     )
 ]
 
-if not matches:
+if not prepared_dirs:
     raise FileNotFoundError(
-        "Không tìm thấy thư mục prepared chứa đủ 10 file CSV!"
+        "No prepared directory containing all required CSV files was found."
     )
 
-if len(matches) > 1:
+if len(prepared_dirs) > 1:
     raise RuntimeError(
-        "Tìm thấy nhiều thư mục prepared. "
-        "Hãy kiểm tra lại đường dẫn dữ liệu."
+        "Multiple prepared directories were found. "
+        "Please check the project directory structure."
     )
 
-base_path = matches[0]
+base_path = prepared_dirs[0]
 
-print("Đã tìm thấy dữ liệu:", base_path)
+print(f"Dataset directory: {base_path}")
 
-# 3. Đọc dữ liệu từ các file CSV
+
+# Load and validate each language dataset.
 datasets = []
 
 for source in sources:
     for language in languages:
-
         file_path = base_path / source / f"{language}.csv"
 
-        df = pd.read_csv(
-            file_path,
-            encoding="utf-8-sig"
-        )
+        df = pd.read_csv(file_path, encoding="utf-8-sig")
 
-        # Kiểm tra các cột bắt buộc
-        required_columns = {"text", "label"}
-
-        if not required_columns.issubset(df.columns):
+        if not {"text", "label"}.issubset(df.columns):
             raise ValueError(
-                f"File thiếu cột text hoặc label: {file_path}"
+                f"Required columns 'text' and 'label' are missing: {file_path}"
             )
 
-        # Chỉ giữ lại các cột cần thiết
+        # Retain the required columns and record the dataset source.
         df = df[["text", "label"]].copy()
-
-        # Chuẩn hóa nhãn
-        df["label"] = (
-            df["label"]
-            .astype(str)
-            .str.strip()
-            .str.lower()
-        )
-
-        # Kiểm tra nhãn có khớp với tên file không
-        if not (df["label"] == language).all():
-            raise ValueError(
-                f"Nhãn trong file {file_path} "
-                f"không khớp với ngôn ngữ {language}!"
-            )
-
         df["source"] = source
 
         datasets.append(df)
 
-        print(
-            f"{source.upper()} - {language}: "
-            f"{len(df)} mẫu"
-        )
+        print(f"Loaded {source.upper()} - {language}: {len(df)} samples")
 
-# 4. Gộp tất cả dữ liệu
-data = pd.concat(
-    datasets,
-    ignore_index=True
-)
 
-# 5. Làm sạch dữ liệu
-before_cleaning = len(data)
+# Merge all datasets into a single DataFrame.
+data = pd.concat(datasets, ignore_index=True)
 
-data = data.dropna(
+
+# Remove missing, empty, and duplicate records.
+initial_sample_count = len(data)
+
+data = data.dropna(subset=["text", "label"]).copy()
+data["text"] = data["text"].astype(str).str.strip()
+data = data[data["text"] != ""].copy()
+
+# Remove duplicates only when both text and language label match.
+data = data.drop_duplicates(
     subset=["text", "label"]
 ).copy()
 
-data["text"] = data["text"].astype(str).str.strip()
+removed_sample_count = initial_sample_count - len(data)
 
-data = data[data["text"] != ""].copy()
 
-removed_samples = before_cleaning - len(data)
+# Display dataset statistics after cleaning.
+print("\nDATA MERGING RESULTS")
+print(f"Initial samples: {initial_sample_count}")
+print(f"Removed samples: {removed_sample_count}")
+print(f"Remaining samples: {len(data)}")
 
-# 6. Kiểm tra kết quả
-print("\n===== KẾT QUẢ GỘP DỮ LIỆU =====")
+print("\nSample distribution by language:")
+print(data["label"].value_counts())
 
-print("Tổng số mẫu:", len(data))
-print("Số mẫu bị loại bỏ:", removed_samples)
-
-print("\nSố lượng mẫu theo ngôn ngữ:")
-print(data["label"].value_counts().sort_index())
-
-print("\nSố lượng mẫu theo nguồn và ngôn ngữ:")
+print("\nSample distribution by source and language:")
 print(
     data.groupby(["source", "label"])
     .size()
     .unstack(fill_value=0)
 )
 
-# 7. Xuất file CSV
+print("\nFirst five records:")
+print(data.head())
+
+
+# Export the merged dataset for subsequent preprocessing stages.
 output_path = base_path.parent / "combined_dataset.csv"
 
 data.to_csv(
@@ -125,15 +109,4 @@ data.to_csv(
     encoding="utf-8-sig"
 )
 
-print("\nĐã lưu dữ liệu tại:", output_path)
-
-print("\n5 dòng dữ liệu đầu tiên:")
-print(data.head())
-
-print("\nTổng số mẫu:", len(data))
-
-print("\nSố lượng mẫu theo ngôn ngữ:")
-print(data["label"].value_counts().sort_index())
-
-print("\nSố lượng mẫu theo nguồn và ngôn ngữ:")
-print(data.groupby(["source", "label"]).size().unstack(fill_value=0))
+print(f"\nCombined dataset saved to: {output_path}")
