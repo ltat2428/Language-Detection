@@ -1,0 +1,33 @@
+[LƯU Ý VỀ FILE MÔ HÌNH FASTTEXT]
+
+Do file trọng số custom_fasttext.model.wv.vectors_ngrams.npy có dung lượng 763 MB (vượt quá giới hạn 100 MB của GitHub), nhánh train-embedding chỉ lưu mã nguồn (src/train_embedding.py) và file log kiểm tra (models/embedding_similarity_log.txt).
+
+Toàn bộ file trọng số đã huấn luyện được lưu tại thư mục Stage2_Embedding trên Google Drive chung của nhóm:
+https://drive.google.com/drive/folders/1LI2iYerKxsIeQ34WRn38uFUs_22M7lOz?usp=share_link
+
+Trước khi chạy các bước ở Giai đoạn 3, vui lòng thực hiện 1 trong 2 cách sau để có đầy đủ file mô hình:
+1. Tải từ Google Drive: Tải (và giải nén nếu là file .zip) từ thư mục Stage2_Embedding, sau đó đặt cả 2 file custom_fasttext.model và custom_fasttext.model.wv.vectors_ngrams.npy vào đúng thư mục models/ ở gốc dự án (hai file bắt buộc phải nằm cạnh nhau để Gensim tải được).
+2. Tự chạy lại trên máy (mất ~3 giây): Chạy lại src/train_embedding.py theo hướng dẫn bên dưới để tự động sinh đủ 2 file mô hình vào models/.
+
+--------------------------------------------------
+
+[HƯỚNG DẪN CHẠY src/train_embedding.py]
+
+Yêu cầu đầu vào: Đã có file dataset/processed/train.csv.
+
+Cách 1: Chạy nhanh bằng uv (Khuyên dùng, không cần tự tạo môi trường ảo)
+Phù hợp nếu máy chưa cài sẵn thư viện hoặc đang dùng Python bản quá mới (như Python 3.14 dễ bị lỗi biên dịch gensim).
+1. Cài uv (chỉ làm 1 lần):
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+2. Đứng tại thư mục gốc dự án (NLP-Language-Detection/) và chạy:
+   uv run --python 3.12 --with pandas --with gensim python src/train_embedding.py
+
+Cách 2: Chạy bằng Python truyền thống (dành cho máy đã cài Python 3.11 / 3.12)
+Đứng tại thư mục gốc dự án (NLP-Language-Detection/) và chạy:
+   pip install pandas gensim
+   python3 src/train_embedding.py
+
+Đầu ra sau khi chạy xong (nằm trong thư mục models/):
+- models/custom_fasttext.model
+- models/custom_fasttext.model.wv.vectors_ngrams.npy
+- models/embedding_similarity_log.txt
