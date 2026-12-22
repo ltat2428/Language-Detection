@@ -1,0 +1,38 @@
+Model path: /Users/m/Documents/NLP-Language-Detection/models/custom_fasttext.model
+Vocabulary size: 10,576
+Parameters: {'vector_size': 100, 'window': 5, 'min_count': 2, 'min_n': 2, 'max_n': 5, 'sg': 1, 'epochs': 10, 'workers': 9, 'seed': 42}
+
+[vietnamese_accented]
+  học -> hojc (0.9619), hoặc (0.9587), họp (0.9581), hắc (0.9543), hoài (0.9522)
+  ngôn -> ngắn (0.9955), ngọn (0.9944), ngân (0.9933), ngăn (0.9930), nguyên (0.9814)
+  đẹp -> đáp (0.9908), đạp (0.9806), đời (0.9780), đỗ (0.9780), đỏ (0.9768)
+
+[vietnamese_no_accent]
+  hoc -> hoac (0.9755), hoan (0.9380), goc (0.9370), truoc (0.9355), khoc (0.9352)
+  ngon -> nguon (0.9623), ngu (0.9507), nhon (0.9500), ngkhac (0.9499), ngoc (0.9418)
+  dep -> dong-tay (0.9296), tiep (0.9082), ap (0.9057), tiec (0.8952), sep (0.8950)
+
+[vietnamese_teencode]
+  ko -> koko (0.9769), kéo (0.9693), kẹo (0.9542), gạo (0.9300), hảo (0.9282)
+  mik -> mih (0.9522), meg (0.9370), m (0.9070), mk (0.8963), hk (0.8837)
+  dc -> dề (0.9845), dễ (0.9844), dv (0.9838), dữ (0.9837), dụ (0.9823)
+
+[english]
+  language -> battle (0.9751), bicycle (0.9662), large (0.9647), range (0.9642), langage (0.9614)
+  learning -> learned (0.9873), reading (0.9872), lived (0.9851), everything (0.9847), building (0.9845)
+  good -> lived (0.9828), used (0.9826), pleased (0.9808), moved (0.9800), picked (0.9782)
+
+[french]
+  bonjour -> toulousain (0.9872), amoureux (0.9841), jour (0.9835), routière (0.9831), beaucoup (0.9813)
+  langue -> vale (0.9706), ligue (0.9687), libre (0.9654), facile (0.9591), pierce (0.9588)
+  très -> trois (0.9818), plus (0.9673), étais (0.9567), connais (0.9541), québécois (0.9530)
+
+[spanish]
+  hola -> italiana (0.9500), indonesia (0.9498), italia (0.9472), kalapuya (0.9455), plato (0.9449)
+  idioma -> última (0.9908), guitarra (0.9905), semana (0.9887), religiosa (0.9886), amiga (0.9878)
+  mañana -> sombra (0.9805), juega (0.9804), voladora (0.9800), llama (0.9785), ahora (0.9784)
+
+[german]
+  sprache -> versuchte (0.9877), gegenwartssprache (0.9868), schaue (0.9862), menschliche (0.9856), ganze (0.9854)
+  schön -> zehn (0.9882), grün (0.9810), schloß (0.9777), gefahr (0.9767), schweiz (0.9756)
+  lernen -> legen (0.9840), sachsen (0.9815), leiden (0.9811), bleiben (0.9806), liegen (0.9806)
