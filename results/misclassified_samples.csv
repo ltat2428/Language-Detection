@@ -1,0 +1,195 @@
+﻿sample_id,text,length_bucket,data_type,noise_type,true_label,pred_label,confidence
+mono-000421,"joseph et ria hackin. couple d’origine luxembourgeoise au service des arts asiatiques et de la france. e sition organisée dans le cadre de l’accord culturel franco-luxembourgeois est réalisée avec le concours du musée guimet, paris. musée d’histoire et d’art musées d’état – luxembourg. e sition du 11 novembre 1987 au 3 janvier 1988, luxembourg. musée d’histoire et d’art, luxemburg 1987.",full,monolingual,,de,fr,0.9178
+vi-noisy-000621,mau len!,very_short,vi_noisy,no_accent,vi_nonstandard,fr,0.7501
+vi-mix-001680,lòng đội ngũ của foto,short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.6267
+mono-012592,tiểu bang wyoming nổi tiếng với bộ môn trượt tuyết.,full,monolingual,,vi,vi_nonstandard,0.7798
+mono-013321,thế này là nhờ mẹ,short,monolingual,,vi,vi_nonstandard,0.5134
+vi-noisy-001479,trực vào trưa thuws hai.,short,vi_noisy,typo,vi_nonstandard,vi,0.6286
+mono-000589,"""estudio histórico-jurídico de la e edición de garcía jofre de loaisa a las islas molucas. la venta de los derechos sobre dichas islas a portugal por carlos i de españa"", von josé maría ortuño (spanisch; pdf-datei; 73 kb)",full,monolingual,,de,es,1.0
+mono-012853,"do mưa to, chúng tôi đến trường quá muộn.",full,monolingual,,vi,vi_nonstandard,0.5286
+mono-011269,"des 1,5",very_short,monolingual,,fr,de,0.5013
+vi-noisy-001092,tôi cos rất nhiều vieejc cần lafm bây giờ.,full,vi_noisy,typo,vi_nonstandard,vi,0.5782
+vi-noisy-000330,brad pitt la dien vien.,short,vi_noisy,no_accent,vi_nonstandard,es,0.812
+vi-noisy-001214,"najn, xin",very_short,vi_noisy,typo,vi_nonstandard,vi,0.5978
+mono-012028,cái này trong tiếng thổ nhĩ kì thì nói thế nào?,full,monolingual,,vi,vi_nonstandard,0.6687
+vi-noisy-001348,nhớ đóng cuwra,very_short,vi_noisy,typo,vi_nonstandard,vi,0.7369
+mono-013797,cái pin phải bị hỏng.,short,monolingual,,vi,vi_nonstandard,0.5957
+mono-013855,yanni và skura có biết nuja.,short,monolingual,,vi,vi_nonstandard,0.7036
+mono-012544,giá trong quảng cáo nào chỉ bao gồm phần khung.,full,monolingual,,vi,vi_nonstandard,0.5476
+mono-001144,600 bzw. isar t 700.,short,monolingual,,de,vi_nonstandard,0.7757
+mono-011573,"le hasard, balthazar.",very_short,monolingual,,fr,es,0.9633
+mono-012879,"nếu bạn muốn học một ngoại ngữ mới , siêng năng là yếu tố quan trọng nhất (if you want to learn a new language , diligence is the most important factor)",full,monolingual,,vi,vi_nonstandard,0.9404
+mono-013020,nổi dậy warszawa) như một sự,short,monolingual,,vi,vi_nonstandard,0.9895
+mono-012209,tại sao mà các vận động viên trượt băng nghệ thuật lại có thể ay vòng vòng nhanh như thế mà không bị chóng mặt nhỉ?,full,monolingual,,vi,vi_nonstandard,0.8644
+mono-013649,chúng tôi đã rất may,short,monolingual,,vi,vi_nonstandard,0.6171
+vi-noisy-001134,nhifn vieejc,very_short,vi_noisy,typo,vi_nonstandard,vi,0.5405
+mono-012953,thơ). sư đoàn 9 và,short,monolingual,,vi,vi_nonstandard,0.5035
+mono-012385,canada là một quốc gia nằm ở bắc mỹ.,full,monolingual,,vi,vi_nonstandard,0.5284
+mono-014481,minh du hành,very_short,monolingual,,vi,vi_nonstandard,0.8314
+vi-noisy-001540,gì túng quá mà làm liều v,full,vi_noisy,teencode,vi_nonstandard,vi,0.6915
+vi-mix-001983,xin việc điều kiện xin pr,short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.5453
+mono-008233,ponerme de pie.,very_short,monolingual,,es,fr,0.5804
+vi-noisy-002081,mông toa thử đi ạ,short,vi_noisy,teencode,vi_nonstandard,vi,0.5595
+mono-006329,"tischer, heinz: die abenteuer des letzten kapers: hilfskreuzer thors reise in die katastrophe. kameradschaft hilfskreuzer thor, ahrensburg 2000, p. 104.",full,monolingual,,es,de,0.9997
+vi-noisy-001423,ấy đã huwsa,very_short,vi_noisy,typo,vi_nonstandard,vi,0.8947
+mono-013743,"của tỉnh uthai thani,",short,monolingual,,vi,vi_nonstandard,0.8538
+vi-noisy-001398,em ấy rất thân thiết vowsi chusng tôi.,full,vi_noisy,typo,vi_nonstandard,vi,0.8459
+vi-noisy-001561,vẫn còn ăn đc mà,short,vi_noisy,teencode,vi_nonstandard,vi,0.6845
+vi-noisy-001777,"khuya qua tầm 3-4h sáng đang dừng đèn đỏ gặp chiếc tai nạn ở trên vượt đèn đỏ cả đám r chạy luôn , ngay ngã tư đỗ xuân hợp , đúng ý trời thật",full,vi_noisy,teencode,vi_nonstandard,vi,0.6505
+vi-mix-001533,elixir ở,very_short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.5061
+mono-011230,de magnolia,very_short,monolingual,,fr,es,0.9636
+vi-mix-000842,cần tips học,very_short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.7314
+mono-014012,đầy hy vọng.,very_short,monolingual,,vi,vi_nonstandard,0.5349
+vi-noisy-001003,hộ chiếu la vaajt không thể thiếu khi người ta xuất ngoại.,full,vi_noisy,typo,vi_nonstandard,vi,0.5314
+mono-012475,tôi đã gặp meg ở kyoto tuần trước.,full,monolingual,,vi,vi_nonstandard,0.7322
+mono-012109,"ngày mai nếu trời không mưa thì chúng ta đi nại sơn chơi, còn mưa thì thôi vậy.",full,monolingual,,vi,vi_nonstandard,0.8864
+mono-013051,brad pitt là diễn viên.,short,monolingual,,vi,vi_nonstandard,0.95
+mono-012805,người thư ký riêng cuả philip whithworth chăm chú nhìn cô gái mặc bộ đồ thật bảnh.,full,monolingual,,vi,vi_nonstandard,0.8965
+vi-noisy-001210,"đồng thowfi, chúng tôi rất mong có thể tổ chức các hoạt động giusp nâng cao nhan thức cua nguwowfi dân và cộng đồng về tầm quan trọng cura di sarn và tự nhieen đối vowsi phát triển bền vững.",full,vi_noisy,typo,vi_nonstandard,vi,0.6487
+vi-mix-001773,có ielts 8.0 và,short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.522
+vi-noisy-001458,từ tooi,very_short,vi_noisy,typo,vi_nonstandard,vi,0.5428
+mono-014071,vậy thôi.,very_short,monolingual,,vi,vi_nonstandard,0.5641
+mono-012656,ai đã ở bữa tiệc ngoài jack và mary?,full,monolingual,,vi,vi_nonstandard,0.5277
+mono-012381,chúng tôi bầu jack làm chủ tịch.,full,monolingual,,vi,vi_nonstandard,0.9215
+vi-noisy-000902,chúng tôi sẽ đến đó trong 1 tieesng nữa.,full,vi_noisy,typo,vi_nonstandard,vi,0.9315
+vi-noisy-001152,cos muốn để lại một lowfi,short,vi_noisy,typo,vi_nonstandard,vi,0.5045
+mono-002250,et ria,very_short,monolingual,,de,fr,0.7021
+mono-000975,"siehe arion rosu: l'oeuvre de joseph hackin. bibliographie. in: bulletin de l'ecole française d'extrême-orient bd. 55, 1969, s. 233–244 (digital).",full,monolingual,,de,fr,0.9603
+vi-noisy-001442,tôi ddang nấu awn trong bếp.,short,vi_noisy,typo,vi_nonstandard,vi,0.5334
+mono-002552,1:1 an.,very_short,monolingual,,de,en,0.4003
+vi-noisy-001933,được mục tiêu gì dồii,short,vi_noisy,teencode,vi_nonstandard,vi,0.7217
+mono-014467,"mangalore, mysore,",very_short,monolingual,,vi,es,0.5046
+vi-noisy-001057,ông ấy có thói quen dạo chơi mỗi sáng truwowsc bữa ddieerm tâm.,full,vi_noisy,typo,vi_nonstandard,vi,0.8568
+mono-010972,penses-tu que,very_short,monolingual,,fr,es,0.6269
+mono-014564,truy cập,very_short,monolingual,,vi,vi_nonstandard,0.8788
+mono-010603,"hé, vous là !",short,monolingual,,fr,vi_nonstandard,0.7886
+mono-013866,sami tin layla tuyệt,short,monolingual,,vi,vi_nonstandard,0.9608
+vi-mix-000875,tips học và thi ngôn,short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.7643
+vi-noisy-000937,tôi có nên tháo mang nhua ra khori điện thoại của mình không?,full,vi_noisy,typo,vi_nonstandard,vi,0.6178
+vi-noisy-001342,không ai sở huwxu mặt trăng,short,vi_noisy,typo,vi_nonstandard,vi,0.7126
+vi-noisy-000971,nhà ddos.,very_short,vi_noisy,typo,vi_nonstandard,vi,0.871
+mono-013440,vỡ mao mạch chân nghiêm,short,monolingual,,vi,vi_nonstandard,0.725
+mono-013099,chiếc thắt lưng da.,short,monolingual,,vi,vi_nonstandard,0.7162
+mono-012026,ở hawaii có rất nhiều người đam mê lướt sóng.,full,monolingual,,vi,vi_nonstandard,0.8516
+mono-013641,"động từ ""to be"" không có",short,monolingual,,vi,vi_nonstandard,0.9211
+mono-014304,mau lên!,very_short,monolingual,,vi,vi_nonstandard,0.4632
+mono-014250,"phi (togo,",very_short,monolingual,,vi,vi_nonstandard,0.6982
+mono-012981,laptop này nhẹ phết nhỉ.,short,monolingual,,vi,vi_nonstandard,0.9635
+vi-noisy-001027,tooi duwj định tự đi về nha.,full,vi_noisy,typo,vi_nonstandard,vi,0.5807
+vi-noisy-001480,"đầu tien tới đây,",short,vi_noisy,typo,vi_nonstandard,vi,0.5157
+mono-013431,thế kỷ 18. chùa,short,monolingual,,vi,vi_nonstandard,0.8156
+mono-012642,"nhìn từ máy bay, quang cảnh chỉ có những mảnh ruộng chắp vá với nhau.",full,monolingual,,vi,vi_nonstandard,0.6599
+mono-011951,mọi người đều muốn gặp bạn. bạn nổi tiếng lắm đấy!,full,monolingual,,vi,vi_nonstandard,0.5775
+vi-noisy-001917,nhưng quan trọng là tôi đéo có 500 trẹo,full,vi_noisy,teencode,vi_nonstandard,vi,0.6095
+mono-013824,thì tốt nhất là nên xem,short,monolingual,,vi,vi_nonstandard,0.8981
+mono-014157,rớt mùng,very_short,monolingual,,vi,vi_nonstandard,0.5385
+vi-noisy-001054,ảnh ddos là,very_short,vi_noisy,typo,vi_nonstandard,vi,0.7019
+mono-013073,sami sợ thất bại.,short,monolingual,,vi,vi_nonstandard,0.5731
+vi-noisy-001049,hãy để ý ddeesn cách dùng từ của minh.,full,vi_noisy,typo,vi_nonstandard,vi,0.86
+mono-013899,lái xe chầm chậm,short,monolingual,,vi,vi_nonstandard,0.559
+mono-013909,đến sân bay để,short,monolingual,,vi,vi_nonstandard,0.5462
+vi-noisy-001326,suwj hiểu,very_short,vi_noisy,typo,vi_nonstandard,vi,0.6686
+mono-005548,"route map, please?",very_short,monolingual,,en,fr,0.5469
+mono-002479,hitze in,very_short,monolingual,,de,en,0.8811
+mono-014165,công ty muốn,very_short,monolingual,,vi,vi_nonstandard,0.9323
+mono-001391,clinical oncology. seit 2013,short,monolingual,,de,en,0.7582
+vi-noisy-001334,đã xảy ra một nawm,short,vi_noisy,typo,vi_nonstandard,vi,0.8734
+mono-013858,nhĩ kì có 8 nguyên,short,monolingual,,vi,vi_nonstandard,0.5008
+mono-008045,"lín fēng, ¿le",very_short,monolingual,,es,vi_nonstandard,0.6425
+vi-noisy-001377,món trung quốc thế nafo,short,vi_noisy,typo,vi_nonstandard,vi,0.7741
+mono-013655,"gà to, ông ta vừa",short,monolingual,,vi,vi_nonstandard,0.5136
+vi-noisy-001351,khi chusng,very_short,vi_noisy,typo,vi_nonstandard,vi,0.7299
+mono-011395,me tromper.,very_short,monolingual,,fr,es,0.8037
+mono-014136,sami sợ thất,very_short,monolingual,,vi,vi_nonstandard,0.7572
+mono-000658,"adolphe lods: éloge funèbre de m. joseph hackin, correspondant de l'académie. in: comptes rendus des séances de l'académie des inscriptions et belles-lettres 1944, s. 406–412 (digital).",full,monolingual,,de,fr,0.9964
+vi-noisy-001062,muwfng là bạn ở ddaay.,short,vi_noisy,typo,vi_nonstandard,vi,0.9098
+mono-014228,"hỏi: ""có bao",very_short,monolingual,,vi,vi_nonstandard,0.7162
+mono-014784,"máy bay, quang",very_short,monolingual,,vi,vi_nonstandard,0.6844
+vi-mix-000602,luật vn nhé em nhưng firm nc ngoài không đc tham gia tố tụng tại tòa án vn ý chủ yếu họ làm tư vấn thui,full,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.5192
+vi-noisy-001707,"gà:""tao đã làm gì chúng m""",short,vi_noisy,teencode,vi_nonstandard,vi,0.8344
+mono-005754,undo the,very_short,monolingual,,en,es,0.5564
+mono-012190,sữa được bán theo chai thuỷ tinh.,full,monolingual,,vi,vi_nonstandard,0.6507
+mono-012774,"năm 1946, bennett coleman & co. ltd được bán cho trùm tư bản đường ramkrishna dalmia thuộc gia tộc dalmiya trứ danh bấy giờ với giá 20 triệu rupee, khi india đang trong quá trình độc lập và các nhà sở hữu người anh rời đi. năm 1955, ủy ban điều tra vivian bose kết luận rằng ramkrishna dalmia vào năm 1947 đã sắp đặt vụ thâu tóm bennett, coleman bằng cách chuyển tiền từ một ngân hàng và một công ty bảo hiểm mà ông làm chủ tịch. một tòa án sau đó phát quyết ramkrishna dalmia bị phạt hai năm tù trong trại tihar do bị kết tội tham ô và lừa đảo.",full,monolingual,,vi,vi_nonstandard,0.8537
+mono-013058,mary nói với john,short,monolingual,,vi,vi_nonstandard,0.6027
+vi-noisy-001924,ủa alo bất công quákkk,short,vi_noisy,teencode,vi_nonstandard,vi,0.5735
+mono-013613,"nói, nhưng không ai",short,monolingual,,vi,vi_nonstandard,0.7523
+mono-012567,"để đề phòng thì cứ mang ô theo, bạn thấy thế nào?",full,monolingual,,vi,vi_nonstandard,0.7646
+mono-012249,chúng ta chọn loại ghế sofa nào đây? sofa da hay là sofa vải?,full,monolingual,,vi,vi_nonstandard,0.5862
+mono-014490,con chuột.,very_short,monolingual,,vi,vi_nonstandard,0.7262
+mono-005189,a suicide.,very_short,monolingual,,en,es,0.9619
+vi-mix-001008,đây là dự án original nhất mà trí từng thực hiện một podcast x documentary series gồm 8 tập với sự đầu tư lớn về mặt hình ảnh và nội dung teaser này xuất hiệu có vẻ random nhưng trí đã cùng team ấp ủ rồi triển khai một thời gian rồi dự kiến trí sẽ ra mắt nó trong quý 2 năm nay,full,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.7737
+vi-noisy-001016,tom tuyên bố hai người laf vợ chồng.,full,vi_noisy,typo,vi_nonstandard,vi,0.9571
+vi-noisy-001484,mowfi bạn ngồi xuống.,short,vi_noisy,typo,vi_nonstandard,vi,0.8774
+vi-noisy-001639,đê mọi người phân đầu học tập,full,vi_noisy,teencode,vi_nonstandard,vi,0.8754
+vi-noisy-001244,moojt con chó đã cứu mạng họ.,full,vi_noisy,typo,vi_nonstandard,vi,0.7003
+vi-noisy-000994,của anh aasy,very_short,vi_noisy,typo,vi_nonstandard,vi,0.6453
+mono-014833,nhĩ kì thì,very_short,monolingual,,vi,vi_nonstandard,0.5984
+vi-noisy-000650,gia tri trung,very_short,vi_noisy,no_accent,vi_nonstandard,vi,0.654
+mono-012931,anh ta là model mới,short,monolingual,,vi,vi_nonstandard,0.9366
+vi-noisy-001206,"bieejn pháp hiệu quả nhất để giết thowfi gian nhất dduwowng nhiên vẫn là chuyen trò, chém gios, buôn chuyện.",full,vi_noisy,typo,vi_nonstandard,vi,0.5526
+vi-noisy-000935,vaf mary đã,very_short,vi_noisy,typo,vi_nonstandard,vi,0.6898
+vi-noisy-002049,khi tôi dc zai sn t3 tiếp cận,full,vi_noisy,teencode,vi_nonstandard,vi,0.8473
+vi-noisy-000641,"tap). ""acronema brevipedicellatum"". international plant",short,vi_noisy,no_accent,vi_nonstandard,en,0.6468
+vi-noisy-001327,"tieeru bang có một lich sử dài xung đột: người bản thổ châu mỹ với các người danh bẫy thu anh, người anh với dân định cư từ hoa kỳ, các nhà nuoi gia suc với casc nông gia, các thafnh phố giafu và phat trieern với các khu nông thôn ngheo đã được thành lập, những người khai thác goox với những nhà hoạt động môi truwowfng, người theo chu nghĩa da trắng sieeu ddawrng vowsi những người chống kỳ thị churng tộc, chur nghĩa caasp tieesn xã hooji với chủ nghĩa baro thủ, nhuwxng người ủng hộ phusc lợi xã hội với casc nhà hoạt động chống tawng thuế, vaf người bản xuws oregonia với người california. người oregonia cũng cos moojt lijch sử dafi vowsi những tuw tuwowrng ly khai. nhiều nguwowfi tai nhiều vufng khasc nhau va mọi phía trong gioi chính trij cố tifm cách thành laajp những tiểu bang khasc và thậm chí quoosc gia khác. (xem bài: tieu bang jefferson, cascadia và ecotopia.) các vấn đề đưa ra để baafu cuwr của tiểu bang oregon thuwowfng có những lời ddeef nghi theo chiều hướng bảo thur chính trị (thí dụ như các de nghị dua ra là chống đồng tình luyeesn ái, ủng hộ tôn giáo) bên cạnh với các lời de nghij theo chiều hướng chisnh trij tự do.",full,vi_noisy,typo,vi_nonstandard,vi,0.6296
+mono-005963,favorite television program?,very_short,monolingual,,en,fr,0.548
+mono-002037,columbia law,very_short,monolingual,,de,en,0.9864
+vi-mix-001629,là nghĩ ngay tới bibi,short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.5347
+vi-noisy-001225,"""một lúc nữa tom sẽ towsi đây."" ""một lúc nuwxa laf bao lâu?""",full,vi_noisy,typo,vi_nonstandard,vi,0.8337
+mono-014317,"lúc 18:00 msk,",very_short,monolingual,,vi,vi_nonstandard,0.6436
+vi-noisy-001355,tôi không quan tâm đến chisnh trij.,full,vi_noisy,typo,vi_nonstandard,vi,0.8569
+vi-noisy-000962,tooi đã,very_short,vi_noisy,typo,vi_nonstandard,vi,0.8099
+vi-mix-000557,đó ko có viral,short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.6509
+mono-008394,en tu,very_short,monolingual,,es,fr,0.511
+mono-013424,thoại di động hoạt động ra,short,monolingual,,vi,vi_nonstandard,0.7036
+mono-012663,"cuối bộ phim, mọi người vỗ tay khen ngợi.",full,monolingual,,vi,vi_nonstandard,0.7626
+mono-006074,"main, 1987: a new genus of clubionoid spider from western australia (arachnida: araneomorphae). australian entomological magazine, vol.13, p.77-81.",full,monolingual,,es,en,0.518
+mono-013407,được điểm b môn vật lí.,short,monolingual,,vi,vi_nonstandard,0.7371
+mono-008100,que le,very_short,monolingual,,es,fr,0.8704
+vi-noisy-001318,trời mua tôi không,short,vi_noisy,typo,vi_nonstandard,vi,0.9495
+mono-011211,genèse de,very_short,monolingual,,fr,es,0.5233
+vi-noisy-001233,sức khoe và trí tuệ là,short,vi_noisy,typo,vi_nonstandard,vi,0.5936
+mono-013072,ta mua một con dao bầu,short,monolingual,,vi,vi_nonstandard,0.5746
+mono-011998,papilio hornimani là một loài bướm thuộc họ bướm phượng (papilionidae). loài papilio hornimani được mô tả năm 1879 bởi distant. loài bướm papilio hornimani sinh sống ở rừng núi cao của kenya và tanzania. ấu trùng ăn các loài teclea và có thể là citrus.,full,monolingual,,vi,vi_nonstandard,0.6669
+vi-noisy-001997,xin lỗi để mn đợi lâu,short,vi_noisy,teencode,vi_nonstandard,vi,0.5858
+vi-noisy-001331,bạn khoong mặc,very_short,vi_noisy,typo,vi_nonstandard,vi,0.8835
+mono-014706,co. ltd.,very_short,monolingual,,vi,vi_nonstandard,0.8648
+vi-noisy-000946,bà ấy có nhã ys,short,vi_noisy,typo,vi_nonstandard,vi,0.5875
+mono-014081,em trai,very_short,monolingual,,vi,vi_nonstandard,0.7445
+vi-noisy-001582,iu mẹ nhứt cuộc đời,short,vi_noisy,teencode,vi_nonstandard,vi,0.7691
+vi-noisy-001291,tôi ddax,very_short,vi_noisy,typo,vi_nonstandard,vi,0.9654
+vi-noisy-001242,thế nafo,very_short,vi_noisy,typo,vi_nonstandard,vi,0.7804
+vi-noisy-001420,tom khoong nghe,very_short,vi_noisy,typo,vi_nonstandard,vi,0.6911
+vi-noisy-000246,sami so that bai.,short,vi_noisy,no_accent,vi_nonstandard,en,0.898
+vi-noisy-001196,thơ). sư đoàn 9 vaf,short,vi_noisy,typo,vi_nonstandard,vi,0.518
+vi-mix-001244,1.500-3.500e 1 năm ielts 5.5,short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.6095
+vi-noisy-001080,vaf phái,very_short,vi_noisy,typo,vi_nonstandard,vi,0.8077
+mono-014133,yanni uống bia.,very_short,monolingual,,vi,vi_nonstandard,0.7188
+vi-noisy-001802,tôi tự tải về ng rảnh tôi mở ra coai lại,full,vi_noisy,teencode,vi_nonstandard,vi,0.7366
+mono-012845,"theo trang anime news network truyện hoàng phi hồng xếp hạng thứ 48 trong số các manga của nhật, với số lượng in 11,592 bởi công ty kodansa.",full,monolingual,,vi,vi_nonstandard,0.8509
+vi-noisy-001299,cura tom đã thafnh sự thật.,short,vi_noisy,typo,vi_nonstandard,vi,0.8341
+mono-013140,komiakov có thể chẳng bao giờ,short,monolingual,,vi,vi_nonstandard,0.8583
+mono-013921,bao giờ bị say,short,monolingual,,vi,vi_nonstandard,0.9411
+mono-001879,heimatstadt springfield in illinois,short,monolingual,,de,en,0.7887
+mono-012900,"oregon cũng là nhà của nhiều công ty lớn trong những ngành kỹ nghệ khác. tổng hành dinh thế giới của nike nằm gần beaverton. medford là nhà của hai trong những công ty bán hàng qua thư tín lớn nhất tại hoa kỳ: harry and david operations corp. bán những món hàng quà tặng dưới vài tên hiệu, và musician's friend, một nhà bán lẽ qua mạng quốc tế các sản phẩm nhạc cụ và có liên quan đến nhạc cụ.medford cũng là nhà của tổng hành dinh quốc gia của công ty trong danh sách fortune 1000 là lithia motors. portland là nhà của một trong các nhà xuất bản buôn bán sách lớn nhất miền tây hoa kỳ là graphic arts center publishing.",full,monolingual,,vi,vi_nonstandard,0.9283
+vi-noisy-001400,ấy ddax,very_short,vi_noisy,typo,vi_nonstandard,vi,0.9522
+vi-noisy-001316,một người đàn ông lạ mawjt đã nắm lấy cổ áo tôi.,full,vi_noisy,typo,vi_nonstandard,vi,0.6789
+mono-012071,"nhưng ở đây, không dễ dàng như vậy đâu.",full,monolingual,,vi,vi_nonstandard,0.7109
+vi-mix-002345,grammar hơn tụi,very_short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.548
+mono-013277,bao giờ dang díu vớ những,short,monolingual,,vi,vi_nonstandard,0.9088
+mono-007503,¡que les vaya bien!,short,monolingual,,es,fr,0.9204
+mono-014763,sưu tập tem.,very_short,monolingual,,vi,vi_nonstandard,0.8464
+vi-noisy-001422,khí hau ở đất nước này ôn hòa.,full,vi_noisy,typo,vi_nonstandard,vi,0.6332
+mono-014289,con mèo trắng.,very_short,monolingual,,vi,vi_nonstandard,0.6837
+vi-noisy-001162,ấy khoong nhận lương theo thasng,short,vi_noisy,typo,vi_nonstandard,vi,0.9288
+vi-noisy-001066,anh ấy luôn luôn làm toi ngạc nhiên.,full,vi_noisy,typo,vi_nonstandard,vi,0.6241
+vi-noisy-001123,tawsm ở đâu,very_short,vi_noisy,typo,vi_nonstandard,vi,0.5033
+vi-noisy-001424,anh ta howi thở toàn mufi rượu.,full,vi_noisy,typo,vi_nonstandard,vi,0.5053
+vi-noisy-000954,đi ddeesn đó một,short,vi_noisy,typo,vi_nonstandard,vi,0.9379
+mono-013339,vo nữa mà hãy vào,short,monolingual,,vi,vi_nonstandard,0.5417
+vi-noisy-001246,có một soos,very_short,vi_noisy,typo,vi_nonstandard,vi,0.8846
+mono-011062,a la,very_short,monolingual,,fr,es,0.9121
+mono-011543,portail en,very_short,monolingual,,fr,es,0.6766
+vi-mix-001638,nhé đừng như cao,short,vi_codeswitch,codeswitch,vi_nonstandard,vi,0.7829
+vi-noisy-001372,tối qua bajn,very_short,vi_noisy,typo,vi_nonstandard,vi,0.841
+mono-005064,a receipt?,very_short,monolingual,,en,es,0.502
+vi-noisy-001827,kiến thức này đã đc tiếp thu,full,vi_noisy,teencode,vi_nonstandard,vi,0.8105

@@ -1,0 +1,6 @@
+﻿subgroup,samples,accuracy,macro_precision,macro_recall,macro_f1
+codeswitch,180,0.9278,0.5,0.4639,0.4813
+monolingual,2970,0.9643,0.8249,0.8035,0.8135
+no_accent,179,0.9721,0.2,0.1944,0.1972
+teencode,120,0.8833,0.5,0.4417,0.469
+typo,120,0.5333,0.5,0.2667,0.3478

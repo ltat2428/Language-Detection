@@ -1,0 +1,4 @@
+﻿length_bucket,samples,accuracy,macro_precision,macro_recall,macro_f1
+very_short,1128,0.9406,0.9382,0.9371,0.9375
+short,1187,0.9419,0.9402,0.9402,0.9402
+full,1254,0.9537,0.9563,0.9568,0.9565
