@@ -1,0 +1,38 @@
+Model path: /Users/m/Documents/NLP-Language-Detection/models/custom_fasttext.model
+Vocabulary size: 10,627
+Parameters: {'vector_size': 100, 'window': 5, 'min_count': 2, 'min_n': 2, 'max_n': 5, 'sg': 1, 'epochs': 10, 'workers': 9, 'seed': 42}
+
+[vietnamese_accented]
+  học -> họp (0.9580), hà (0.9485), hệ (0.9409), hành (0.9381), đại (0.9375)
+  ngôn -> ngắn (0.9983), ngọn (0.9982), ngăn (0.9973), ngân (0.9967), ngàn (0.9932)
+  đẹp -> đáp (0.9913), sắp (0.9889), đạp (0.9840), điếc (0.9834), đỗ (0.9810)
+
+[vietnamese_no_accent]
+  hoc -> hoac (0.9849), truoc (0.9654), hiep (0.9626), buoc (0.9603), hoan (0.9518)
+  ngon -> nhon (0.9668), ngooi (0.9493), nguon (0.9481), nguwx (0.9480), ngoc (0.9464)
+  dep -> sec (0.9239), deep (0.9192), ec (0.9136), ac (0.9127), dong-tay (0.9097)
+
+[vietnamese_teencode]
+  ko -> kéo (0.9618), neko (0.9586), khảo (0.9363), hào (0.9263), kí (0.9253)
+  mik -> muzik (0.9536), mk (0.9326), gỡ (0.9280), fb (0.9240), kkkk (0.9238)
+  dc -> dọc (0.9911), dục (0.9909), dữ (0.9879), dược (0.9846), dự (0.9845)
+
+[english]
+  language -> langage (0.9684), battle (0.9606), range (0.9547), exchange (0.9486), ritchie (0.9445)
+  learning -> leading (0.9948), reading (0.9897), sleeping (0.9894), using (0.9845), meeting (0.9822)
+  good -> wrapped (0.9901), used (0.9880), it'll (0.9879), picked (0.9846), moved (0.9844)
+
+[french]
+  bonjour -> amoureux (0.9910), beaucoup (0.9894), oublié (0.9892), toulousain (0.9888), retour (0.9854)
+  langue -> ligue (0.9687), l'harmonie (0.9652), banque (0.9606), vale (0.9588), rue (0.9522)
+  très -> trois (0.9856), québécois (0.9681), plus (0.9663), temps (0.9640), étais (0.9615)
+
+[spanish]
+  hola -> humana (0.9701), humano (0.9672), hermana (0.9617), novia (0.9612), largo (0.9597)
+  idioma -> juega (0.9919), guitarra (0.9911), armadura (0.9902), última (0.9901), situada (0.9898)
+  mañana -> llamada (0.9848), idioma (0.9827), buscaba (0.9824), buena (0.9821), última (0.9819)
+
+[german]
+  sprache -> schaue (0.9929), sprechende (0.9888), versuche (0.9881), gegenwartssprache (0.9881), bedeutete (0.9873)
+  schön -> zehn (0.9916), schrecken (0.9890), schlechten (0.9860), schwächen (0.9845), grün (0.9829)
+  lernen -> endungen (0.9869), leiden (0.9856), grünen (0.9846), leisten (0.9844), sorgen (0.9843)

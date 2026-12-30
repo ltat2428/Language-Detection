@@ -1,0 +1,24 @@
+{
+  "label2id": {
+    "vi": 0,
+    "en": 1,
+    "fr": 2,
+    "es": 3,
+    "de": 4,
+    "vi_nonstandard": 5
+  },
+  "id2label": {
+    "0": "vi",
+    "1": "en",
+    "2": "fr",
+    "3": "es",
+    "4": "de",
+    "5": "vi_nonstandard"
+  },
+  "max_len": 64,
+  "hidden_dim": 128,
+  "num_layers": 2,
+  "dropout": 0.3,
+  "batch_size": 64,
+  "best_val_macro_f1": 0.952821
+}
