@@ -8,6 +8,11 @@ import pandas as pd
 import seaborn as sns
 import streamlit as st
 import torch
+import platform
+
+if platform.system() == "Darwin":
+    torch.backends.mkldnn.enabled = False
+
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support
 from torch.utils.data import DataLoader
 
