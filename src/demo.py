@@ -1,4 +1,3 @@
-
 """Streamlit demo for six-class sentence-level language identification."""
 
 from pathlib import Path
@@ -7,12 +6,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 import streamlit as st
-import torch
 import platform
 
-if platform.system() == "Darwin":
-    torch.backends.mkldnn.enabled = False
-
+import torch
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support
 from torch.utils.data import DataLoader
 
@@ -26,18 +22,21 @@ from train_bilstm import (
     tokenize_text,
 )
 
+if platform.system() == "Darwin":
+    torch.backends.mkldnn.enabled = False
+
 MODEL_DIR = Path(__file__).resolve().parents[1] / "models"
 BATCH_SIZE = 64
 
 LABEL_DESCRIPTIONS = {
-    "vi": "Tiếng Việt chuẩn",
-    "en": "Tiếng Anh chuẩn",
-    "fr": "Tiếng Pháp chuẩn",
-    "es": "Tiếng Tây Ban Nha chuẩn",
-    "de": "Tiếng Đức chuẩn",
-    "vi_nonstandard": "Tiếng Việt không chuẩn và pha trộn",
+    "vi": "Standard Vietnamese",
+    "en": "Standard English",
+    "fr": "Standard French",
+    "es": "Standard Spanish",
+    "de": "Standard German",
+    "vi_nonstandard": "Non-standard and code-mixed Vietnamese",
 }
-EMPTY_MESSAGE = "Văn bản không chứa nội dung hợp lệ sau tiền xử lý để nhận diện ngôn ngữ"
+EMPTY_MESSAGE = "The text contains no valid content for language identification after preprocessing."
 
 PRESETS = {
     "Very short": "cảm ơn bạn",
@@ -107,19 +106,33 @@ def render_single_tab():
             on_click=st.session_state.update,
             kwargs={"input_text": sample},
         )
+    max_len = load_models()[3]
+    st.caption(
+        "The model is designed for sentence- or phrase-level input "
+        f"and considers only the first {max_len} tokens."
+    )
     text = st.text_area("Input text", key="input_text", height=120)
+    # The text area reruns the script on blur, which keeps the counter current.
+    cleaned = clean_text(text)
+    tokens = tokenize_text(cleaned) if cleaned else []
+    st.caption(f"{len(tokens)} / {max_len} tokens")
+
     clicked = st.button("Identify language", type="primary")
     # A preset fills the input, so its prediction is shown without a second click.
     if not (clicked or text in PRESETS.values()):
         return
 
-    cleaned = clean_text(text)
     if not cleaned:
         st.warning(EMPTY_MESSAGE)
         return
 
     probs = predict_probabilities([cleaned]).iloc[0].sort_values(ascending=False)
     label = probs.index[0]
+    if len(tokens) > max_len:
+        st.warning(
+            f"The input has {len(tokens)} tokens. "
+            f"Only the first {max_len} tokens are used by the model."
+        )
     left, right = st.columns([2, 1])
     left.metric("Predicted label", label)
     left.caption(LABEL_DESCRIPTIONS[label])
@@ -144,12 +157,8 @@ def render_single_tab():
     st.subheader("Preprocessing")
     st.text("Cleaned text")
     st.code(cleaned, language=None)
-    tokens = tokenize_text(cleaned)
     st.text(f"Tokens ({len(tokens)})")
     st.code(str(tokens), language=None)
-    max_len = load_models()[3]
-    if len(tokens) > max_len:
-        st.info(f"Only the first {max_len} tokens are used by the model.")
 
 
 def read_upload(upload):
